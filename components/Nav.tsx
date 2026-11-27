@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { person } from "@/content/resume";
 
 const LINKS = [
@@ -12,9 +12,16 @@ const LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+// The theme lives on <html data-theme>, set before paint by the script in app/layout.tsx.
+const subscribeTheme = (cb: () => void) => {
+  const mo = new MutationObserver(cb);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => mo.disconnect();
+};
+const readTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
-  useEffect(() => setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light"), []);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => null);
   const next = theme === "dark" ? "light" : "dark";
   return (
     <button
@@ -24,7 +31,6 @@ export function ThemeToggle() {
       onClick={() => {
         document.documentElement.dataset.theme = next;
         localStorage.setItem("theme", next);
-        setTheme(next);
       }}
     >
       <span className="theme-toggle-knob" aria-hidden="true">

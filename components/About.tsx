@@ -54,7 +54,7 @@ function IdCard() {
               </span>
             </span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="idcard-photo" src="/images/hitesh-avatar.webp" alt="" width={356} height={1132} loading="lazy" />
+            <img className="idcard-photo" src="/images/hitesh-avatar.webp" alt="" width={362} height={1140} loading="lazy" />
             <strong className="idcard-name">{person.name}</strong>
             <span className="idcard-role">{idCard.role}</span>
             <span className="idcard-fields">

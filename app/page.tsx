@@ -12,6 +12,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { PageMotion } from "@/components/PageMotion";
 import { hasResume } from "@/lib/resume";
+import { hasTalkPoster, hasTalkVideo } from "@/lib/media";
 
 export default function Home() {
   const resume = hasResume();
@@ -22,7 +23,7 @@ export default function Home() {
       </a>
       <Nav />
       <main id="main">
-        <Hero hasResume={resume} />
+        <Hero hasResume={resume} talk={{ video: hasTalkVideo(), poster: hasTalkPoster() }} />
         <Ticker items={["Hitesh Padhara", "Senior Backend / Full Stack Engineer", "AdTech", "OTT", "SSAI", "MCP"]} />
         <About />
         <Experience />

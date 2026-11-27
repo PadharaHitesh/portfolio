@@ -7,10 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { person } from "@/content/resume";
 import { VoiceIntro } from "./VoiceIntro";
+import { TalkButton, TalkingAvatar } from "./TalkingAvatar";
 
 gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
 
-export function Hero({ hasResume }: { hasResume: boolean }) {
+export function Hero({ hasResume, talk }: { hasResume: boolean; talk: { video: boolean; poster: boolean } }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -44,12 +45,18 @@ export function Hero({ hasResume }: { hasResume: boolean }) {
         ))}
       </div>
 
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-optimised WebP */}
-      <img className="hero-figure" src="/images/hitesh-avatar.webp" alt="3D avatar of Hitesh: bearded, glasses, red checked shirt" width={356} height={1132} fetchPriority="high" />
+      {talk.video ? (
+        <div className="hero-figure">
+          <TalkingAvatar poster={talk.poster} />
+        </div>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element -- static export, pre-optimised WebP
+        <img className="hero-figure" src="/images/hitesh-avatar.webp" alt="3D avatar of Hitesh: bearded, glasses, red checked shirt" width={362} height={1140} fetchPriority="high" />
+      )}
 
       <div className="wrap hero-layout">
         <div className="hero-voice hero-fade">
-          <VoiceIntro />
+          {talk.video ? <TalkButton /> : <VoiceIntro />}
         </div>
 
         <div className="hero-copy">
