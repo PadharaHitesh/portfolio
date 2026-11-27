@@ -1,8 +1,9 @@
 import type React from "react";
 import { AbsoluteFill, Easing, Sequence, Track, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Character } from "../src/components/Character";
 
 // Same 60/30/10 tokens as the website (src/styles.css): dominant, secondary, accent, and text colours.
-const C = { paper: "#F6F7F9", track: "#E7EBF1", cue: "#F0A000", ink: "#1B2230", muted: "#4F5767" };
+const C = { paper: "#F5F3FF", track: "#E3E0FF", cue: "#FF6B35", ink: "#1C1E3A", muted: "#4A4D6A", violet: "#6C4DFF", yellow: "#FFC93C", teal: "#19C3A6", pink: "#FF5D8F" };
 const FONT = '"Archivo Variable", "Helvetica Neue", Arial, sans-serif';
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -57,11 +58,49 @@ const display: React.CSSProperties = {
 };
 const support: React.CSSProperties = { fontSize: 64, lineHeight: 1.25, color: C.muted, marginTop: 44 };
 
+/** The cartoon developer, driven frame by frame: typing, blinking, nodding, steam, and an optional wave. */
+const AnimatedCharacter = ({ waveFrom, bubbleText, width = 720 }: { waveFrom?: number; bubbleText?: string; width?: number }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const typing = (offset: number) => -7 * Math.abs(Math.sin((frame + offset) * 0.9));
+  const blinkAt = frame % (2 * fps);
+  const waving = waveFrom !== undefined && frame >= waveFrom;
+  const wave = waving ? interpolate(frame, [waveFrom, waveFrom + 10], [0, 1], { ...clamp, easing: Easing.back(2) }) : 0;
+  return (
+    <div
+      style={{
+        width,
+        scale: interpolate(frame, [0, 18], [0.85, 1], { ...clamp, easing: Easing.back(1.6) }),
+        opacity: interpolate(frame, [0, 10], [0, 1], clamp),
+      }}
+    >
+      <Character
+        bubbleText={bubbleText}
+        pose={{
+          handL: typing(0),
+          handR: waving ? 0 : typing(3),
+          blink: blinkAt < 3 ? 1 : 0,
+          head: 3 * Math.sin(frame / 12),
+          steam: (frame % 40) / 40,
+          float: 10 * Math.sin(frame / 14),
+          badges: interpolate(frame, [12, 40], [0, 1], clamp),
+          wave,
+          wiggle: waving ? 9 * Math.sin((frame - (waveFrom ?? 0)) * 0.7) : 0,
+          bubble: waving ? interpolate(frame, [waveFrom! + 4, waveFrom! + 12], [0, 1], clamp) : 0,
+        }}
+      />
+    </div>
+  );
+};
+
 const TitleScene = () => (
-  <AbsoluteFill style={scene}>
-    <Reveal delay={0} style={display}>Hitesh</Reveal>
-    <Reveal delay={6} style={display}>Padhara</Reveal>
-    <Fade delay={24} style={support}>Senior backend engineer, video ad tech and OTT</Fade>
+  <AbsoluteFill style={{ ...scene, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+    <div>
+      <Reveal delay={0} style={{ ...display, fontSize: 168 }}>Hitesh</Reveal>
+      <Reveal delay={6} style={{ ...display, fontSize: 168, color: C.violet }}>Padhara</Reveal>
+      <Fade delay={24} style={{ ...support, maxWidth: 820 }}>Senior backend engineer, video ad tech and OTT</Fade>
+    </div>
+    <AnimatedCharacter />
   </AbsoluteFill>
 );
 
@@ -177,11 +216,14 @@ const ProjectScene = () => (
 );
 
 const ContactScene = () => (
-  <AbsoluteFill style={scene}>
-    <Reveal delay={0} style={{ ...display, fontSize: 150 }}>Laravel, Spring Boot,</Reveal>
-    <Reveal delay={5} style={{ ...display, fontSize: 150 }}>Go, Python, AWS</Reveal>
-    <Fade delay={18} style={{ ...support, color: C.ink }}>Open to senior backend roles</Fade>
-    <Fade delay={26} style={{ ...support, marginTop: 16 }}>github.com/PadharaHitesh</Fade>
+  <AbsoluteFill style={{ ...scene, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+    <div>
+      <Reveal delay={0} style={{ ...display, fontSize: 104 }}>Laravel, Spring Boot,</Reveal>
+      <Reveal delay={5} style={{ ...display, fontSize: 104 }}>Go, Python, AWS</Reveal>
+      <Fade delay={18} style={{ ...support, color: C.ink }}>Open to senior backend roles</Fade>
+      <Fade delay={26} style={{ ...support, marginTop: 16 }}>github.com/PadharaHitesh</Fade>
+    </div>
+    <AnimatedCharacter waveFrom={14} bubbleText="Let's talk!" width={600} />
   </AbsoluteFill>
 );
 
