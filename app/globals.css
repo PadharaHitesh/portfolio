@@ -454,7 +454,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .detail-next span:first-child { font-family: var(--font-mono); font-size: 13px; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
 
 /* ---------- Talking avatar (shown when public/video/hitesh-intro.mp4 exists) ---------- */
-div.hero-figure { width: auto; aspect-ratio: 362 / 1140; }
+div.hero-figure { width: auto; aspect-ratio: 354 / 1130; }
 .talk { position: relative; height: 100%; }
 .talk-figure { display: block; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; position: relative; }
 .hero-figure-img { display: block; height: 100%; width: auto; }

@@ -51,7 +51,7 @@ export function Hero({ hasResume, talk }: { hasResume: boolean; talk: { video: b
         </div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element -- static export, pre-optimised WebP
-        <img className="hero-figure" src="/images/hitesh-avatar.webp" alt="3D avatar of Hitesh: bearded, glasses, red checked shirt" width={362} height={1140} fetchPriority="high" />
+        <img className="hero-figure" src="/images/hitesh-avatar.webp" alt="3D avatar of Hitesh: bearded, glasses, red checked shirt" width={354} height={1130} fetchPriority="high" />
       )}
 
       <div className="wrap hero-layout">

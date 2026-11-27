@@ -100,7 +100,7 @@ export function TalkingAvatar({ poster }: { poster: boolean }) {
     <div className="talk">
       <button ref={figure} type="button" className="talk-figure" onClick={() => void show()} aria-label="Play the talking intro" tabIndex={open ? -1 : 0}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-optimised WebP */}
-        <img className="hero-figure-img" src="/images/hitesh-avatar.webp" alt="3D avatar of Hitesh: bearded, glasses, red checked shirt" width={362} height={1140} fetchPriority="high" />
+        <img className="hero-figure-img" src="/images/hitesh-avatar.webp" alt="3D avatar of Hitesh: bearded, glasses, red checked shirt" width={354} height={1130} fetchPriority="high" />
         <span className="talk-chip">Click to hear me</span>
       </button>
 
