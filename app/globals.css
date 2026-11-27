@@ -381,27 +381,28 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .families { display: flex; gap: 8px; flex-wrap: wrap; margin: 36px 0 24px; }
 .family { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .family[aria-pressed="true"] { background: var(--text-strong); color: var(--color-dominant); border-color: var(--text-strong); }
-.ptable-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.ptable-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-top: 40px; }
 @media (max-width: 960px) { .ptable-wrap { grid-template-columns: 1fr; } }
-.ptable { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
-.element { width: 100%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text-strong); font: inherit; text-align: left; cursor: pointer; position: relative; transition: transform 0.2s ease, opacity 0.3s ease, border-color 0.2s ease; }
-.element::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--fam); }
-.element:hover { transform: translateY(-3px); border-color: var(--fam); }
-.element-dim { opacity: 0.22; }
-.element-picked { border-color: var(--fam); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fam) 30%, transparent); }
-.el-num { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
-.el-sym { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.el-name { font-size: 11px; color: var(--text-muted); line-height: 1.2; }
-[data-family="Languages"] { --fam: #2f9e6e; }
-[data-family="Backend"] { --fam: var(--color-accent); }
-[data-family="Frontend"] { --fam: #c2408f; }
-[data-family="Video & ad tech"] { --fam: #d97706; }
-[data-family="Data & messaging"] { --fam: var(--signal-data); }
-[data-family="Cloud & DevOps"] { --fam: #64748b; }
-[data-family="AI tooling"] { --fam: var(--signal-ai); }
-.family[data-family]:not([data-family="All"]) { box-shadow: inset 0 -3px 0 var(--fam); }
+.ptable { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+.element {
+  width: 100%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text-strong);
+  font: inherit; text-align: left; cursor: pointer; position: relative; overflow: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.element .el-icon { color: var(--brand); transition: color 0.25s ease, transform 0.35s cubic-bezier(.3,1.5,.5,1); }
+.element:hover, .element:focus-visible, .element-picked {
+  background: var(--brand); color: var(--on-brand); border-color: var(--brand); transform: translateY(-4px);
+  box-shadow: 0 14px 30px -12px var(--brand);
+}
+.element:hover .el-icon, .element:focus-visible .el-icon, .element-picked .el-icon { color: var(--on-brand); transform: scale(1.15) rotate(-6deg); }
+.element:hover .el-num, .element:hover .el-name, .element-picked .el-num, .element-picked .el-name, .element:focus-visible .el-num, .element:focus-visible .el-name { color: var(--on-brand); }
+.el-top { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+.el-num { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); transition: color 0.25s ease; }
+.el-sym { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.el-name { font-size: 14px; font-weight: 600; color: var(--text-muted); transition: color 0.25s ease; }
 .el-detail { padding: 24px; position: sticky; top: 96px; }
-.el-detail-sym { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; font-size: 32px; font-weight: 700; background: color-mix(in srgb, var(--fam) 16%, var(--surface)); border: 1px solid var(--fam); }
+.el-detail-sym { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 16px; background: var(--brand); color: var(--on-brand); }
 .el-detail h3 { margin: 14px 0 0; font-size: 24px; }
 .el-family { margin: 2px 0 0; color: var(--text-muted); font-size: 14px; }
 .el-used { margin: 18px 0 6px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
