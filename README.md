@@ -48,7 +48,7 @@ Site URL: canonical links, Open Graph tags, the sitemap and robots.txt use `NEXT
 
 Optional files the build picks up automatically:
 - `public/HiteshPadhara_Resume.pdf` shows the Download Resume buttons.
-- `public/video/hitesh-intro.mp4` (and `hitesh-intro.jpg`) turns on the talking-avatar video. Otherwise the audio-only intro is used.
+- `public/video/hitesh-intro.mp4` (and `hitesh-intro.jpg`) turns on the talking-avatar video and its play button. Without it, the hero shows the standing avatar only, with no audio.
 
 Source images live in `assets-src/` (not committed).
 

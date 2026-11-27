@@ -6,7 +6,6 @@ import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { person } from "@/content/resume";
-import { VoiceIntro } from "./VoiceIntro";
 import { TalkButton, TalkingAvatar } from "./TalkingAvatar";
 
 gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
@@ -55,9 +54,11 @@ export function Hero({ hasResume, talk }: { hasResume: boolean; talk: { video: b
       )}
 
       <div className="wrap hero-layout">
-        <div className="hero-voice hero-fade">
-          {talk.video ? <TalkButton /> : <VoiceIntro />}
-        </div>
+        {talk.video && (
+          <div className="hero-voice hero-fade">
+            <TalkButton />
+          </div>
+        )}
 
         <div className="hero-copy">
           <p className="hero-status hero-fade">

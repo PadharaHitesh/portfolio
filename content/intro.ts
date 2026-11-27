@@ -1,4 +1,4 @@
-// Captions for public/audio/hitesh-intro.m4a (generated with macOS text-to-speech, voice "Aman").
+// Caption timings for the talking-avatar video (public/video/hitesh-intro.mp4), used only when that video is added.
 export const introCues = [
   {
     "start": 0.0,
