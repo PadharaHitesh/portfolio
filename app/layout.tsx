@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { person } from "@/content/resume";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://padharahitesh.github.io";
+const SITE = SITE_URL;
 const description =
   "Hitesh Padhara is a senior backend and full stack engineer building OTT APIs, server-side ad insertion (HLS, SCTE-35, VAST), ad platforms and MCP-based AI tooling. 9+ years with Laravel, Spring Boot, Go, Python, AWS and Kubernetes.";
 

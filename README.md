@@ -1,27 +1,58 @@
 # Hitesh Padhara: portfolio
 
-A personal portfolio site built from my resume. It's a React + Vite site with GSAP motion.
+Personal portfolio for a senior backend and full stack engineer in ad tech, OTT and AI tooling.
+It's a Next.js static site with light and dark themes, GSAP motion, interactive architecture
+diagrams (React Flow) and a talking-avatar intro.
 
-- **Cartoon developer:** a hand-drawn SVG character (`src/components/Character.tsx`) who types, blinks, nods and sips coffee, with floating HLS, SCTE-35 and VAST badges. Click him and he waves.
-- **Hero:** a career timeline styled like a video scrubber. The playhead plays from 2016 to now, amber cue markers show each job change, and you can select a segment to see that role.
-- **Page scrubber:** the top bar fills as you scroll, with a cue marker at each section.
-- **Colour system:** 60/30/10 in a cartoon sticker style (thick outlines, offset shadows), with `--color-dominant`, `--color-secondary` and `--color-accent`, text colours checked for WCAG AA contrast, and a separate `--illo-*` palette for illustrations (see `src/styles.css`).
-- **Content:** in `src/data/resume.ts`. Keep it in sync with the master resume.
-
-## Run
+## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check and build into dist/
-npm run preview    # serve dist/
+npm run dev          # http://localhost:3000, live reload (same as npm run watch)
+npm run build        # static export to out/
+npm start            # serve out/
+npm run watch:build  # rebuild out/ whenever a file changes
+npm run lint && npm run typecheck
 ```
+
+## Deploy to Vercel
+
+The site is a static export (`output: "export"` in `next.config.ts`), and Vercel detects it automatically.
+
+**Option A, from GitHub (recommended):** push this folder to a GitHub repo. Then, on vercel.com, choose
+**Add New → Project → Import** that repo and click **Deploy**. Every push to `main` deploys again.
+
+**Option B, from the terminal:**
+
+```bash
+npx vercel          # first time: log in, link the project, get a preview URL
+npx vercel --prod   # deploy to production
+```
+
+Site URL: canonical links, Open Graph tags, the sitemap and robots.txt use `NEXT_PUBLIC_SITE_URL` if it's set
+(for example a custom domain). Otherwise they use Vercel's production domain automatically.
+
+`vercel.json` adds security headers and a one-week cache for images, audio and video.
+
+## Content
+
+| What | Where |
+|---|---|
+| Name, headline, experience, about | `content/resume.ts` |
+| Projects (live and concept) | `content/projects.ts` |
+| Skills | `content/skills.ts` (logos in `components/skillIcons.ts`) |
+| Architecture diagrams | `content/architectures.ts` |
+| Story timeline, journal, ID card | `content/story.ts` |
+| Intro captions | `content/intro.ts`, `public/audio/hitesh-intro.vtt` |
+| Colours and layout | `app/globals.css` (theme tokens at the top) |
+
+Optional files the build picks up automatically:
+- `public/HiteshPadhara_Resume.pdf` shows the Download Resume buttons.
+- `public/video/hitesh-intro.mp4` (and `hitesh-intro.jpg`) turns on the talking-avatar video. Otherwise the audio-only intro is used.
+
+Source images live in `assets-src/` (not committed).
 
 ## Agent skills
 
-The skills in `.claude/skills/` are installed for this project only. Claude Code picks them up when you start it in this folder.
-
-| Skill | Source |
-|---|---|
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) |
-| `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-react`, `gsap-plugins`, `gsap-performance`, `gsap-utils` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) (MIT) |
+`.claude/skills/` holds `frontend-design` ([anthropics/skills](https://github.com/anthropics/skills)) and the GSAP skills
+([greensock/gsap-skills](https://github.com/greensock/gsap-skills), MIT). Logos come from [Simple Icons](https://simpleicons.org) (CC0).
