@@ -2,11 +2,9 @@
  * Hand-drawn 2D developer character in a flat "sticker" style: a man around 30
  * with a full beard and glasses, typing on a laptop with a coffee mug and a plant.
  *
- * Every moving part is its own <g> with a class, so two engines can drive it:
- * - The website animates the classes with GSAP (see Hero.tsx). Pass no pose.
- * - Remotion passes a `pose` computed from the current frame (see remotion/Showreel.tsx).
- * Pose values are written to the SVG `transform` attribute only when a pose is given,
- * so they never fight GSAP on the website.
+ * Every moving part is its own <g> with a class, so GSAP can animate it (see Hero.tsx).
+ * An optional `pose` sets a fixed position for each part through the SVG `transform`
+ * attribute; it is only applied when given, so it never fights GSAP.
  */
 
 export const ILLO = {

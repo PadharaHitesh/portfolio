@@ -6,22 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "studio": "remotion studio remotion/index.ts",
-    "render": "remotion render remotion/index.ts Showreel out/showreel.mp4",
-    "still": "remotion still remotion/index.ts Showreel out/still.png"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
     "@gsap/react": "^2.1.2",
-    "@remotion/player": "^4.0.547",
     "gsap": "^3.15.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "remotion": "^4.0.547"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@remotion/cli": "^4.0.547",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",

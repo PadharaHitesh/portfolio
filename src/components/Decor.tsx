@@ -15,7 +15,7 @@ const SETS: Record<string, Shape[]> = {
     { kind: "plus", color: "var(--color-accent)", size: 44, style: { left: "38%", bottom: "34%" }, speed: 80 },
     { kind: "star", color: "var(--illo-yellow)", size: 56, style: { right: "3%", bottom: "30%" }, speed: -60 },
   ],
-  showreel: [
+  about: [
     { kind: "half", color: "var(--illo-yellow)", size: 180, style: { right: "-40px", top: "40px" } },
     { kind: "dots", color: "var(--illo-violet)", size: 120, style: { left: "2%", bottom: "40px" } },
   ],

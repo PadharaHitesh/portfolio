@@ -1,18 +1,16 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Player, type PlayerRef } from "@remotion/player";
 import { Hero, JOB_COLORS } from "./sections/Hero";
 import { Character, ILLO } from "./components/Character";
 import { Decor } from "./components/Decor";
-import { Showreel, SHOWREEL } from "../remotion/Showreel";
 import { about, education, featured, jobs, person, projects, skills } from "./data/resume";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const SECTIONS = [
-  { id: "showreel", label: "Showreel" },
+  { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
@@ -77,48 +75,6 @@ function TopBar() {
   );
 }
 
-function ShowreelBlock() {
-  const player = useRef<PlayerRef>(null);
-  const box = useRef<HTMLDivElement>(null);
-
-  // Play while the reel is on screen; never autoplay for reduced-motion users.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !box.current) return;
-    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? player.current?.play() : player.current?.pause()), { threshold: 0.6 });
-    io.observe(box.current);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <section className="block alt" id="showreel" aria-labelledby="showreel-title">
-      <Decor variant="showreel" />
-      <div className="wrap block-grid">
-        <h2 className="block-title" id="showreel-title" style={swatch("var(--illo-yellow)")}>
-          Showreel
-        </h2>
-        <div className="block-body">
-          <div className="reel card" ref={box} style={shadow("var(--illo-violet)")}>
-            <Player
-              ref={player}
-              component={Showreel}
-              durationInFrames={SHOWREEL.durationInFrames}
-              fps={SHOWREEL.fps}
-              compositionWidth={SHOWREEL.width}
-              compositionHeight={SHOWREEL.height}
-              style={{ width: "100%", aspectRatio: "16 / 9" }}
-              controls
-              initialFrame={60}
-              loop
-              acknowledgeRemotionLicense
-            />
-          </div>
-          <p className="reel-caption">A 15-second summary, written in React and played with Remotion. The same code renders it to MP4.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** Small illustration for About: a video window with code and an ad-break marker. */
 function AboutArt() {
   return (
@@ -143,7 +99,8 @@ function AboutArt() {
 
 function About() {
   return (
-    <section className="block about" aria-labelledby="about-title">
+    <section className="block alt about" id="about" aria-labelledby="about-title">
+      <Decor variant="about" />
       <div className="wrap block-grid">
         <h2 className="block-title" id="about-title" style={swatch("var(--illo-teal)")}>
           About
@@ -347,7 +304,6 @@ export function App() {
       <TopBar />
       <main>
         <Hero />
-        <ShowreelBlock />
         <About />
         <Work />
         <Projects />
@@ -355,7 +311,7 @@ export function App() {
         <Contact />
       </main>
       <footer>
-        <div className="wrap">Built with React, GSAP and Remotion by {person.name}. Illustrations drawn in SVG.</div>
+        <div className="wrap">Built with React and GSAP by {person.name}. Illustrations drawn in SVG.</div>
       </footer>
     </>
   );
