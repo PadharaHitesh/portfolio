@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "watch": "next dev",
+    "watch:build": "node --watch-path=app --watch-path=components --watch-path=content --watch-path=lib --watch-path=public scripts/build-once.mjs",
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint .",
