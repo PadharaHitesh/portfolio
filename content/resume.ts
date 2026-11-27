@@ -3,9 +3,11 @@
 
 export const person = {
   name: "Hitesh Padhara",
-  role: "Senior backend engineer",
+  role: "Senior Backend / Full Stack Engineer",
+  headline: "Engineering systems that power connected experiences.",
   intro:
-    "I build the backend of video streaming and ad delivery: the APIs behind OTT apps, server-side ad insertion, and the platforms ad teams use every day.",
+    "Senior Backend / Full Stack Engineer building scalable platforms across AdTech, OTT, distributed systems, and AI-powered developer tools.",
+  availability: "Open to senior backend roles, remote with US overlap",
   location: "Hyderabad, India. Open to remote work with US overlap.",
   email: "padharahitesh007@gmail.com",
   linkedin: "https://linkedin.com/in/hitesh-padhara",
