@@ -1,17 +1,11 @@
-// The periodic table of programming languages. Every element links to where it was
-// really used (from the master resume).
+// Skills shown in the Skills section, grouped. Everything here is on the master
+// resume or used in this portfolio (React, Next.js, HTML and CSS).
 
-export type Family = "Languages" | "Backend" | "Frontend" | "Video & ad tech" | "Data & messaging" | "Cloud & DevOps" | "AI tooling";
-
-export type Element = { sym: string; name: string; family: Family; usedIn: string[] };
-
-export const FAMILIES: Family[] = ["Languages", "Backend", "Frontend", "Video & ad tech", "Data & messaging", "Cloud & DevOps", "AI tooling"];
-
-export const elements: Element[] = [
-  { sym: "Ph", name: "PHP", family: "Languages", usedIn: ["Vidillion OTT API (Sabio)", "DAG ad server admin and Redis loader (Sabio)", "Client platforms 2016–2022"] },
-  { sym: "Jv", name: "Java", family: "Languages", usedIn: ["Sabio Ad Manager: Spring Boot 3, Java 17"] },
-  { sym: "Py", name: "Python", family: "Languages", usedIn: ["Magnite audience pipeline (Sabio)", "vast-hls-mcp"] },
-  { sym: "Js", name: "JavaScript", family: "Languages", usedIn: ["Vue.js client platforms", "Sabio Ad Manager frontend"] },
-  { sym: "Ts", name: "TypeScript", family: "Languages", usedIn: ["Sabio Ad Manager (Angular)", "This portfolio"] },
-  { sym: "Sq", name: "SQL", family: "Languages", usedIn: ["MySQL and PostgreSQL across every role"] },
+export const skillGroups: { title: string; items: string[] }[] = [
+  { title: "Languages", items: ["PHP", "Java", "Python", "JavaScript", "TypeScript", "HTML5", "CSS", "SQL"] },
+  { title: "Frontend", items: ["React.js", "Angular", "Vue.js", "Next.js"] },
+  { title: "Backend", items: ["Laravel", "CodeIgniter", "Spring Boot", "Node.js"] },
+  { title: "Data and messaging", items: ["MySQL", "PostgreSQL", "Redis", "Elasticsearch", "RabbitMQ", "PySpark", "Airflow"] },
+  { title: "Cloud and DevOps", items: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "Linux", "Git"] },
+  { title: "Video, testing and AI", items: ["FFmpeg", "Pytest", "Claude Code"] },
 ];
