@@ -1,4 +1,4 @@
-import { siGo, siJavascript, siOpenjdk, siPhp, siPython, siTypescript } from "simple-icons";
+import { siJavascript, siOpenjdk, siPhp, siPython, siTypescript } from "simple-icons";
 
 // Language logos from Simple Icons (CC0). Java's own trademark logo is not in Simple
 // Icons, so Java uses the OpenJDK mark in Java's brand orange. SQL has no logo; it
@@ -11,7 +11,6 @@ const DB_PATH =
 export const LANG_ICONS: Record<string, LangIcon> = {
   PHP: { path: siPhp.path, color: `#${siPhp.hex}` },
   Java: { path: siOpenjdk.path, color: "#ED8B00" },
-  Go: { path: siGo.path, color: `#${siGo.hex}` },
   Python: { path: siPython.path, color: `#${siPython.hex}` },
   JavaScript: { path: siJavascript.path, color: `#${siJavascript.hex}` },
   TypeScript: { path: siTypescript.path, color: `#${siTypescript.hex}` },
